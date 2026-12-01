@@ -1,1205 +1,934 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfil</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfil | ISANARA</title>
 
-    <style>
-    * , *::before, *::after {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+    --preto:#08080b;
+    --rosa:#f044a0;
+    --roxo:#5b16e8;
+    --cinza:#5d5d62;
+    --linha:#686868;
+}
+
+body {
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:#fff;
+    color:#111;
+    overflow-x:hidden;
+}
+
+/* BOTÃO DE CRIAÇÃO */
+.btn-criar-fab {
+    position:fixed;
+    top:22px;
+    left:32px;
+    width:72px;
+    height:72px;
+    border-radius:50%;
+    background:var(--preto);
+    color:#fff;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    box-shadow:0 8px 22px #0003;
+    z-index:1002;
+    transition:.25s;
+}
+.btn-criar-fab:hover { transform:scale(1.07); }
+.btn-criar-fab svg {
+    width:34px;
+    height:34px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:3;
+    stroke-linecap:round;
+}
+
+/* MENU LATERAL */
+.nav-pill {
+    position:fixed;
+    top:132px;
+    left:32px;
+    width:72px;
+    padding:22px 0;
+    border-radius:999px;
+    background:var(--preto);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:25px;
+    box-shadow:0 12px 30px #0003;
+    z-index:1001;
+}
+
+.nav-pill a {
+    position:relative;
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    color:var(--rosa);
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:.2s;
+}
+
+.nav-pill a:hover,
+.nav-pill a.ativo {
+    background:#f044a033;
+    color:#ff63b1;
+}
+
+.nav-pill a svg {
+    width:27px;
+    height:27px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:2.1;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.nav-pill a::after {
+    content:attr(data-label);
+    position:absolute;
+    left:62px;
+    top:50%;
+    transform:translateY(-50%);
+    background:var(--preto);
+    color:white;
+    font-size:13px;
+    font-weight:600;
+    padding:7px 12px;
+    border-radius:8px;
+    white-space:nowrap;
+    opacity:0;
+    pointer-events:none;
+    transition:.2s;
+}
+
+.nav-pill a:hover::after { opacity:1; }
+.nav-pill .nav-logout { display:none; }
+
+/* CAPA */
+.capa {
+    width:calc(100% - 105px);
+    height:280px;
+    margin:60px 32px 0 105px;
+    overflow:hidden;
+    background:#999;
+    border-radius:0 16px 16px 0;
+}
+
+.capa img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+/* CONTEÚDO DO PERFIL */
+.perfil {
+    width:min(1450px,calc(100% - 150px));
+    margin:0 auto 0 105px;
+    padding:0 42px 60px;
+}
+
+.perfil-topo {
+    position:relative;
+    display:grid;
+    grid-template-columns:250px minmax(0,1fr);
+    column-gap:34px;
+    align-items:end;
+    margin-top:-164px;
+    padding-bottom:24px;
+    min-height:300px;
+}
+
+.foto-perfil {
+    width:290px;
+    height:290px;
+    border-radius:50%;
+    object-fit:cover;
+    border:12px solid white;
+    background:#999;
+    position:relative;
+    z-index:1;
+}
+
+.informacoes {
+    min-width:0;
+    padding:0 0 4px 20px;
+}
+
+.informacoes h1 {
+    font-size:30px;
+    line-height:1.2;
+    margin-bottom:10px;
+}
+
+.informacoes p {
+    font-size:17px;
+    line-height:1.6;
+    color:#444;
+    margin-bottom:12px;
+}
+
+.localizacao {
+    color:#777;
+    font-size:14px;
+    margin-bottom:12px;
+}
+
+.redes {
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.redes a {
+    color:#222;
+    text-decoration:none;
+    font-size:16px;
+}
+
+.redes a:hover {
+    color:var(--roxo);
+    text-decoration:underline;
+}
+
+/* ESTATÍSTICAS */
+.estatisticas {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    margin:0 0 28px;
+    padding:30px 0;
+    border-top:3px solid var(--linha);
+    border-bottom:3px solid var(--linha);
+}
+
+.card {
+    min-height:150px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    text-align:center;
+}
+
+.card + .card {
+    border-left:3px solid var(--linha);
+}
+
+.card h2 {
+    color:#111;
+    font-family:Georgia,serif;
+    font-size:54px;
+    font-weight:400;
+    margin-bottom:12px;
+}
+
+.card h2::before {
+    content:"✹";
+    color:#f17aa9;
+    font-family:Arial,sans-serif;
+    font-size:34px;
+    margin-right:20px;
+    vertical-align:8px;
+}
+
+.card p {
+    color:var(--cinza);
+    font-size:20px;
+    font-weight:700;
+}
+
+/* BOTÕES */
+.acoes {
+    display:flex;
+    justify-content:flex-end;
+    gap:14px;
+    margin:24px 0 48px;
+    flex-wrap:wrap;
+}
+
+.btn-editar {
+    background:var(--roxo);
+    color:white;
+    text-decoration:none;
+    padding:14px 32px;
+    border-radius:14px;
+    font-size:16px;
+    font-weight:700;
+    transition:.2s;
+    display:inline-block;
+    text-align:center;
+}
+
+.btn-editar:hover {
+    background:#4710bd;
+    transform:translateY(-2px);
+}
+
+/* GALERIA */
+.obras { padding-top:10px; }
+
+.obras-cabecalho {
+    display:flex;
+    align-items:center;
+    gap:20px;
+    margin:0 0 44px;
+    padding-top:22px;
+    border-top:3px solid var(--linha);
+}
+
+.obras-cabecalho::after {
+    content:"✦ ✦ ✦";
+    color:#111;
+    font-size:22px;
+    letter-spacing:5px;
+    margin-left:auto;
+}
+
+.obras h2 {
+    color:#111;
+    font-family:"Brush Script MT","Segoe Script",cursive;
+    font-size:clamp(42px,5vw,72px);
+    font-weight:400;
+}
+
+.grid-obras {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+    gap:34px;
+}
+
+.obra-card {
+    background:var(--roxo);
+    border-radius:16px;
+    overflow:hidden;
+    padding:18px;
+    transition:.25s;
+}
+
+.obra-card:hover {
+    transform:translateY(-5px);
+    box-shadow:0 12px 24px #5b16e82e;
+}
+
+.obra-card img {
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    display:block;
+    border:7px solid #ffffff;
+    background:#ffffff20;
+}
+
+.obra-card .conteudo {
+    margin-top:16px;
+    padding:13px 15px;
+    background:#e7e7eb;
+    border-radius:14px;
+}
+
+.obra-card h3 {
+    margin-bottom:5px;
+    color:#555;
+    font-size:18px;
+}
+
+.obra-card p {
+    color:#666;
+    line-height:1.45;
+    font-size:14px;
+}
+
+.mensagem-obras {
+    color:#777;
+    grid-column:1/-1;
+    text-align:center;
+    padding:30px 10px;
+}
+
+/* TABLET */
+@media(max-width:900px) {
+    .capa { height:230px; margin-top:35px; }
+    .perfil {
+        width:calc(100% - 105px);
+        padding:0 24px 40px;
     }
-
-    :root {
-        --preto: #08080b;
-        --rosa: #f044a0;
-        --roxo: #5b16e8;
-        --cinza: #5d5d62;
-        --linha: #686868;
+    .perfil-topo {
+        grid-template-columns:190px minmax(0,1fr);
+        margin-top:-115px;
+        min-height:230px;
+        gap:18px;
     }
-
-    body {
-        font-family: "Segoe UI", Arial, sans-serif;
-        background: #fff;
-        color: #111;
-        overflow-x: hidden;
+    .foto-perfil {
+        width:210px;
+        height:210px;
+        border-width:9px;
     }
+    .informacoes { padding-left:8px; }
+    .informacoes h1 { font-size:26px; }
+    .card h2 { font-size:44px; }
+    .grid-obras {
+        grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+        gap:20px;
+    }
+}
 
-    /* BOTÃO FLUTUANTE DE CRIAÇÃO */
-
+/* CELULAR */
+@media(max-width:600px) {
     .btn-criar-fab {
-        position: fixed;
-        top: 22px;
-        left: 32px;
-        width: 72px;
-        height: 72px;
-        border-radius: 50%;
-        background: var(--preto);
-        color: #fff;
-        display: none;
-        align-items: center;
-        justify-content: center;
-        text-decoration: none;
-        box-shadow: 0 8px 22px rgba(0,0,0,.18);
-        z-index: 1002;
-        transition: transform .25s ease, box-shadow .25s ease;
+        top:12px;
+        left:12px;
+        width:48px;
+        height:48px;
     }
-
-    .btn-criar-fab:hover {
-        transform: scale(1.07);
-        box-shadow: 0 10px 28px rgba(0,0,0,.25);
-    }
-
     .btn-criar-fab svg {
-        width: 34px;
-        height: 34px;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 3;
-        stroke-linecap: round;
+        width:24px;
+        height:24px;
     }
-
-    /* NAVEGAÇÃO LATERAL */
 
     .nav-pill {
-        position: fixed;
-        top: 132px;
-        left: 32px;
-        width: 72px;
-        padding: 22px 0;
-        border-radius: 999px;
-        background: var(--preto);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 25px;
-        box-shadow: 0 12px 30px rgba(0,0,0,.2);
-        z-index: 1001;
+        top:auto;
+        bottom:14px;
+        left:50%;
+        transform:translateX(-50%);
+        width:min(94%,430px);
+        padding:10px 12px;
+        flex-direction:row;
+        justify-content:space-around;
+        gap:4px;
+        border-radius:999px;
     }
 
     .nav-pill a {
-        position: relative;
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        color: var(--rosa);
-        text-decoration: none;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: transform .2s ease, background .2s ease;
-    }
-
-    .nav-pill a:hover {
-        transform: scale(1.08);
-        background: rgba(240,68,160,.13);
-    }
-
-    .nav-pill a.ativo {
-        background: rgba(240,68,160,.2);
-        color: #ff63b1;
-    }
-
-    .nav-pill .nav-logout {
-        display: none;
+        width:40px;
+        height:40px;
     }
 
     .nav-pill a svg {
-        width: 27px;
-        height: 27px;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 2.1;
-        stroke-linecap: round;
-        stroke-linejoin: round;
+        width:22px;
+        height:22px;
     }
 
-    .nav-pill a::after {
-        content: attr(data-label);
-        position: absolute;
-        left: 62px;
-        top: 50%;
-        transform: translateY(-50%) translateX(-5px);
-        background: var(--preto);
-        color: white;
-        font-size: 13px;
-        font-weight: 600;
-        padding: 7px 12px;
-        border-radius: 8px;
-        white-space: nowrap;
-        opacity: 0;
-        pointer-events: none;
-        transition: .2s ease;
-    }
-
-    .nav-pill a:hover::after {
-        opacity: 1;
-        transform: translateY(-50%) translateX(0);
-    }
-
-    /* CAPA E CABEÇALHO DO PERFIL */
+    .nav-pill a::after { display:none; }
 
     .capa {
-        width: calc(100% - 105px);
-        height: 280px;
-        margin: 60px 32px 0 105px;
-        overflow: hidden;
-        background: #999;
-        border-radius: 0 16px 16px 0;
-    }
-
-    .capa img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
+        width:calc(100% - 24px);
+        height:170px;
+        margin:12px 12px 0;
+        border-radius:14px;
     }
 
     .perfil {
-        width: min(1450px, calc(100% - 150px));
-        margin: 0 auto 0 105px;
-        padding: 0 42px 60px;
+        width:100%;
+        margin:0;
+        padding:0 16px 100px;
     }
 
     .perfil-topo {
-        position: relative;
-        display: grid;
-        grid-template-columns: 250px minmax(0, 1fr);
-        column-gap: 34px;
-        align-items: end;
-        margin-top: -164px;
-        padding-bottom: 24px;
-        min-height: 300px;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        text-align:center;
+        margin-top:-72px;
+        min-height:0;
+        gap:12px;
+        padding-bottom:22px;
     }
 
     .foto-perfil {
-        width: 290px;
-        height: 290px;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 12px solid #fff;
-        background: #999;
-        box-shadow: 0 4px 14px rgba(0,0,0,.08);
-        position: relative;
-        z-index: 1;
+        width:145px;
+        height:145px;
+        border-width:7px;
     }
 
-    .informacoes {
-        min-width: 0;
-        padding: 0 0 4px 20px;
-    }
-
-    .informacoes h1 {
-        font-size: 30px;
-        line-height: 1.2;
-        color: #111;
-        margin-bottom: 10px;
-    }
-
-    .informacoes p {
-        font-size: 17px;
-        line-height: 1.6;
-        color: #444;
-        margin-bottom: 12px;
-    }
-
-    .localizacao {
-        color: #777;
-        font-size: 14px;
-        margin-bottom: 12px;
-    }
-
-    .redes {
-        display: flex;
-        gap: 14px;
-        flex-wrap: wrap;
-    }
-
-    .redes a {
-        color: #222;
-        background: transparent;
-        text-decoration: none;
-        padding: 0;
-        border-radius: 0;
-        font-size: 16px;
-        font-weight: 500;
-    }
-
-    .redes a:hover {
-        color: var(--roxo);
-        text-decoration: underline;
-    }
-
-    /* ESTATÍSTICAS */
+    .informacoes { padding:0; }
+    .informacoes h1 { font-size:25px; }
+    .informacoes p { font-size:15px; }
+    .redes { justify-content:center; }
 
     .estatisticas {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        margin: 0 0 28px;
-        padding: 30px 0;
-        border-top: 3px solid var(--linha);
-        border-bottom: 3px solid var(--linha);
+        margin:8px 0 20px;
+        padding:12px 0;
     }
 
     .card {
-        min-height: 150px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        background: transparent;
-        border-radius: 0;
-        padding: 16px;
-        text-align: center;
-        box-shadow: none;
-        transition: none;
+        min-height:105px;
+        padding:8px 3px;
     }
 
-    .card + .card {
-        border-left: 3px solid var(--linha);
-    }
+    .card + .card { border-left-width:1px; }
 
     .card h2 {
-        color: #111;
-        font-family: Georgia, serif;
-        font-size: 54px;
-        font-weight: 400;
-        margin-bottom: 12px;
-        position: relative;
+        font-size:32px;
+        margin-bottom:6px;
     }
 
     .card h2::before {
-        content: "✹";
-        color: #f17aa9;
-        font-family: Arial, sans-serif;
-        font-size: 34px;
-        margin-right: 20px;
-        vertical-align: 8px;
+        font-size:19px;
+        margin-right:5px;
+        vertical-align:5px;
     }
 
-    .card p {
-        color: #5d5d62;
-        font-size: 20px;
-        font-weight: 700;
-    }
-
-    /* AÇÕES DO PERFIL */
+    .card p { font-size:12px; }
 
     .acoes {
-        display: flex;
-        justify-content: flex-end;
-        gap: 14px;
-        margin: 24px 0 48px;
-        flex-wrap: wrap;
+        justify-content:center;
+        margin:18px 0 32px;
+        gap:10px;
     }
 
     .btn-editar {
-        background: var(--roxo);
-        color: white;
-        text-decoration: none;
-        padding: 14px 32px;
-        border-radius: 14px;
-        font-size: 16px;
-        font-weight: 700;
-        transition: .2s ease;
-        display: inline-block;
-        text-align: center;
-    }
-
-    .btn-editar:hover {
-        background: #4710bd;
-        transform: translateY(-2px);
-    }
-
-    /* GALERIA DE OBRAS */
-
-    .obras {
-        padding-top: 10px;
+        flex:1;
+        padding:12px 10px;
+        font-size:14px;
     }
 
     .obras-cabecalho {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        margin: 0 0 44px;
-        padding-top: 22px;
-        border-top: 3px solid var(--linha);
-        position: relative;
+        margin-bottom:24px;
+        padding-top:16px;
     }
+
+    .obras h2 { font-size:43px; }
 
     .obras-cabecalho::after {
-        content: "✦ ✦ ✦";
-        color: #111;
-        font-size: 22px;
-        letter-spacing: 5px;
-        margin-left: auto;
-    }
-
-    .obras h2 {
-        color: #111;
-        font-family: "Brush Script MT", "Segoe Script", cursive;
-        font-size: clamp(42px, 5vw, 72px);
-        font-weight: 400;
-        line-height: 1.1;
+        font-size:15px;
+        letter-spacing:2px;
     }
 
     .grid-obras {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-        gap: 34px;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:12px;
     }
 
     .obra-card {
-        background: var(--roxo);
-        border-radius: 16px;
-        overflow: hidden;
-        padding: 18px;
-        box-shadow: none;
-        transition: transform .25s ease, box-shadow .25s ease;
-    }
-
-    .obra-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 12px 24px rgba(91,22,232,.18);
+        padding:9px;
+        border-radius:12px;
     }
 
     .obra-card img {
-        width: 100%;
-        height: 190px;
-        object-fit: cover;
-        display: block;
-        border: 7px solid rgba(255,255,255,.95);
-        background: rgba(255,255,255,.12);
+        height:125px;
+        border-width:4px;
     }
 
     .obra-card .conteudo {
-        margin-top: 16px;
-        padding: 13px 15px;
-        background: #e7e7eb;
-        border-radius: 14px;
+        margin-top:9px;
+        padding:9px;
+        border-radius:9px;
     }
 
-    .obra-card h3 {
-        margin: 0 0 5px;
-        color: #555;
-        font-size: 18px;
-    }
-
-    .obra-card p {
-        color: #666;
-        line-height: 1.45;
-        font-size: 14px;
-    }
-
-    /* TABLETS */
-
-    @media (max-width: 900px) {
-
-        .capa {
-            height: 230px;
-            margin-top: 35px;
-        }
-
-        .perfil {
-            width: calc(100% - 105px);
-            padding: 0 24px 40px;
-        }
-
-        .perfil-topo {
-            grid-template-columns: 190px minmax(0,1fr);
-            margin-top: -115px;
-            min-height: 230px;
-            gap: 18px;
-        }
-
-        .foto-perfil {
-            width: 210px;
-            height: 210px;
-            border-width: 9px;
-        }
-
-        .informacoes {
-            padding-left: 8px;
-        }
-
-        .informacoes h1 {
-            font-size: 26px;
-        }
-
-        .card h2 {
-            font-size: 44px;
-        }
-
-        .grid-obras {
-            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-            gap: 20px;
-        }
-    }
-
-    /* CELULARES */
-
-    @media (max-width: 600px) {
-
-        .btn-criar-fab {
-            top: 12px;
-            left: 12px;
-            width: 48px;
-            height: 48px;
-        }
-
-        .btn-criar-fab svg {
-            width: 24px;
-            height: 24px;
-        }
-
-        /* TAB BAR HORIZONTAL */
-
-        .nav-pill {
-            top: auto;
-            bottom: 14px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: min(94%, 430px);
-            padding: 10px 12px;
-            flex-direction: row;
-            justify-content: space-around;
-            gap: 4px;
-            border-radius: 999px;
-        }
-
-        .nav-pill a {
-            width: 40px;
-            height: 40px;
-        }
-
-        .nav-pill a svg {
-            width: 22px;
-            height: 22px;
-        }
-
-        .nav-pill a::after {
-            display: none;
-        }
-
-        .capa {
-            width: calc(100% - 24px);
-            height: 170px;
-            margin: 12px 12px 0;
-            border-radius: 14px;
-        }
-
-        .perfil {
-            width: 100%;
-            margin: 0;
-            padding: 0 16px 100px;
-        }
-
-        .perfil-topo {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            margin-top: -72px;
-            min-height: 0;
-            gap: 12px;
-            padding-bottom: 22px;
-        }
-
-        .foto-perfil {
-            width: 145px;
-            height: 145px;
-            border-width: 7px;
-        }
-
-        .informacoes {
-            padding: 0;
-        }
-
-        .informacoes h1 {
-            font-size: 25px;
-            margin-bottom: 8px;
-        }
-
-        .informacoes p {
-            font-size: 15px;
-        }
-
-        .redes {
-            justify-content: center;
-        }
-
-        .estatisticas {
-            margin: 8px 0 20px;
-            padding: 12px 0;
-        }
-
-        .card {
-            min-height: 105px;
-            padding: 8px 3px;
-        }
-
-        .card + .card {
-            border-left-width: 1px;
-        }
-
-        .card h2 {
-            font-size: 32px;
-            margin-bottom: 6px;
-        }
-
-        .card h2::before {
-            font-size: 19px;
-            margin-right: 5px;
-            vertical-align: 5px;
-        }
-
-        .card p {
-            font-size: 12px;
-        }
-
-        .acoes {
-            justify-content: center;
-            margin: 18px 0 32px;
-            gap: 10px;
-        }
-
-        .btn-editar {
-            flex: 1;
-            padding: 12px 10px;
-            font-size: 14px;
-        }
-
-        .obras-cabecalho {
-            margin-bottom: 24px;
-            padding-top: 16px;
-        }
-
-        .obras h2 {
-            font-size: 43px;
-        }
-
-        .obras-cabecalho::after {
-            font-size: 15px;
-            letter-spacing: 2px;
-        }
-
-        .grid-obras {
-            grid-template-columns: repeat(2, minmax(0,1fr));
-            gap: 12px;
-        }
-
-        .obra-card {
-            padding: 9px;
-            border-radius: 12px;
-        }
-
-        .obra-card img {
-            height: 125px;
-            border-width: 4px;
-        }
-
-        .obra-card .conteudo {
-            margin-top: 9px;
-            padding: 9px;
-            border-radius: 9px;
-        }
-
-        .obra-card h3 {
-            font-size: 14px;
-        }
-
-        .obra-card p {
-            font-size: 12px;
-        }
-    }
-    </style>
+    .obra-card h3 { font-size:14px; }
+    .obra-card p { font-size:12px; }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- BOTÃO DE CRIAÇÃO (+) -->
+<a href="Opções-criar.html" id="fabCriar"
+   class="btn-criar-fab"
+   aria-label="Criar novo conteúdo"
+   title="Criar">
+    <svg viewBox="0 0 24 24">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+</a>
 
-    <a href="Opções-criar.html"
-       id="fabCriar"
-       class="btn-criar-fab"
-       aria-label="Criar novo conteúdo"
-       title="Criar">
+<nav class="nav-pill" aria-label="Navegação principal">
 
+    <a href="index.html" data-label="Início" aria-label="Início">
         <svg viewBox="0 0 24 24">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
         </svg>
-
     </a>
 
-    <!-- BARRA DE NAVEGAÇÃO -->
+    <a href="Perfil.html" class="ativo" data-label="Perfil" aria-label="Perfil">
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <circle cx="12" cy="9.5" r="3"></circle>
+            <path d="M6.8 18.2c1.3-2.1 3.1-3.2 5.2-3.2s3.9 1.1 5.2 3.2"></path>
+        </svg>
+    </a>
 
-    <nav class="nav-pill" aria-label="Navegação principal">
+    <a href="Galeria.html" data-label="Galeria" aria-label="Galeria">
+        <svg viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+            <circle cx="16.5" cy="9" r="1.5"></circle>
+            <path d="M5.5 17l4.5-4.5 3 3 2.5-2.5L18.5 17"></path>
+        </svg>
+    </a>
 
-        <!-- INÍCIO -->
+    <a href="Eventos.html" data-label="Eventos" aria-label="Eventos">
+        <svg viewBox="0 0 24 24">
+            <rect x="3" y="5" width="16" height="15" rx="2.5"></rect>
+            <line x1="7" y1="3" x2="7" y2="7"></line>
+            <line x1="15" y1="3" x2="15" y2="7"></line>
+            <line x1="3" y1="10" x2="19" y2="10"></line>
+            <path d="M16 17l2 2 4-4"></path>
+        </svg>
+    </a>
 
-        <a href="index.html"
-           data-label="Início"
-           aria-label="Início">
+    <a href="Materias.html" data-label="Matérias" aria-label="Matérias">
+        <svg viewBox="0 0 24 24">
+            <polygon points="12 3 21 7.5 12 12 3 7.5 12 3"></polygon>
+            <polyline points="3 11.5 12 16 21 11.5"></polyline>
+            <polyline points="3 15.5 12 20 21 15.5"></polyline>
+        </svg>
+    </a>
 
-            <svg viewBox="0 0 24 24">
-                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
-            </svg>
+    <a href="Comunicações.html" data-label="Comunicações" aria-label="Comunicações">
+        <svg viewBox="0 0 24 24">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            <line x1="8" y1="9" x2="16" y2="9"></line>
+            <line x1="8" y1="13" x2="13" y2="13"></line>
+        </svg>
+    </a>
 
-        </a>
+    <a href="#" id="logoutBtn" class="nav-logout"
+       data-label="Sair" aria-label="Sair">
+        <svg viewBox="0 0 24 24">
+            <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"></path>
+            <polyline points="15 8 19 12 15 16"></polyline>
+            <line x1="19" y1="12" x2="9" y2="12"></line>
+        </svg>
+    </a>
 
-        <!-- PERFIL -->
+</nav>
 
-        <a href="Perfil.html"
-           class="ativo"
-           data-label="Perfil"
-           aria-label="Perfil">
+<section class="capa">
+    <img id="fotoCapa"
+         src="https://via.placeholder.com/1200x320"
+         alt="Imagem de capa do perfil">
+</section>
 
-            <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="9.5"></circle>
-                <circle cx="12" cy="9.5" r="3"></circle>
-                <path d="M6.8 18.2c1.3-2.1 3.1-3.2 5.2-3.2s3.9 1.1 5.2 3.2"></path>
-            </svg>
+<main class="perfil">
 
-        </a>
+    <section class="perfil-topo">
+        <img id="fotoPerfil"
+             class="foto-perfil"
+             src="https://via.placeholder.com/220"
+             alt="Foto de perfil">
 
-        <!-- GALERIA -->
+        <div class="informacoes">
+            <h1 id="nomeUsuario">Carregando...</h1>
+            <p id="biografia">Carregando informações...</p>
 
-        <a href="Galeria.html"
-           data-label="Galeria"
-           aria-label="Galeria">
+            <div class="localizacao">
+                <span id="cidade">Cidade</span> •
+                <span id="pais">País</span>
+            </div>
 
-            <svg viewBox="0 0 24 24">
-                <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
-                <circle cx="16.5" cy="9" r="1.5"></circle>
-                <path d="M5.5 17l4.5-4.5 3 3 2.5-2.5L18.5 17"></path>
-            </svg>
-
-        </a>
-
-        <!-- EVENTOS -->
-
-        <a href="Eventos.html"
-           data-label="Eventos"
-           aria-label="Eventos">
-
-            <svg viewBox="0 0 24 24">
-                <rect x="3" y="5" width="16" height="15" rx="2.5"></rect>
-                <line x1="7" y1="3" x2="7" y2="7"></line>
-                <line x1="15" y1="3" x2="15" y2="7"></line>
-                <line x1="3" y1="10" x2="19" y2="10"></line>
-                <path d="M16 17l2 2 4-4"></path>
-            </svg>
-
-        </a>
-
-        <!-- MATÉRIAS -->
-
-        <a href="Materias.html"
-           data-label="Matérias"
-           aria-label="Matérias">
-
-            <svg viewBox="0 0 24 24">
-                <polygon points="12 3 21 7.5 12 12 3 7.5 12 3"></polygon>
-                <polyline points="3 11.5 12 16 21 11.5"></polyline>
-                <polyline points="3 15.5 12 20 21 15.5"></polyline>
-            </svg>
-
-        </a>
-
-        <!-- COMUNICAÇÕES -->
-
-        <a href="Comunicações.html"
-           data-label="Comunicações"
-           aria-label="Comunicações">
-
-            <svg viewBox="0 0 24 24">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                <line x1="8" y1="9" x2="16" y2="9"></line>
-                <line x1="8" y1="13" x2="13" y2="13"></line>
-            </svg>
-
-        </a>
-
-        <!-- SAIR -->
-
-        <a href="#"
-           id="logoutBtn"
-           class="nav-logout"
-           data-label="Sair"
-           aria-label="Sair">
-
-            <svg viewBox="0 0 24 24">
-                <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"></path>
-                <polyline points="15 8 19 12 15 16"></polyline>
-                <line x1="19" y1="12" x2="9" y2="12"></line>
-            </svg>
-
-        </a>
-
-    </nav>
-
-    <!-- CAPA -->
-
-    <section class="capa">
-
-        <img
-            id="fotoCapa"
-            src="https://via.placeholder.com/1200x320"
-            alt="Imagem de capa do perfil">
-
+            <div class="redes">
+                <a id="instagram" href="#" target="_blank"
+                   rel="noopener noreferrer">Instagram</a>
+                <a id="site" href="#" target="_blank"
+                   rel="noopener noreferrer">Site</a>
+            </div>
+        </div>
     </section>
 
-    <!-- PERFIL -->
+    <section class="estatisticas">
+        <div class="card">
+            <h2 id="quantidadeObras">0</h2>
+            <p>Obras</p>
+        </div>
 
-    <main class="perfil">
+        <div class="card">
+            <h2 id="seguidores">0</h2>
+            <p>Seguidores</p>
+        </div>
 
-        <section class="perfil-topo">
+        <div class="card">
+            <h2 id="seguindo">0</h2>
+            <p>Seguindo</p>
+        </div>
+    </section>
 
-            <img
-                id="fotoPerfil"
-                class="foto-perfil"
-                src="https://via.placeholder.com/220"
-                alt="Foto de perfil do usuário">
+    <section class="acoes" id="secaoAcoes">
+        <a href="Perfil-edit.html" class="btn-editar">
+            Editar Perfil
+        </a>
 
-            <div class="informacoes">
+        <a href="Painel-estatisticas.html" class="btn-editar">
+            Meu Painel
+        </a>
+    </section>
 
-                <h1 id="nomeUsuario">Carregando...</h1>
+    <section class="obras">
+        <div class="obras-cabecalho">
+            <h2>Minhas Obras</h2>
+        </div>
 
-                <p id="biografia">
-                    Carregando informações...
-                </p>
+        <div id="listaObras" class="grid-obras"></div>
+    </section>
 
-                <div class="localizacao">
+</main>
 
-                    <span id="cidade">Cidade</span>
-                    •
-                    <span id="pais">País</span>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-                </div>
+<script>
+const SUPABASE_URL = 'https://zwgrjmsycbplokliovsg.supabase.co';
 
-                <div class="redes">
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXAiLCJyZWYiOiJ6d2dyam1zeWJjcGxva2xpb3ZzZyIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzg0MzgzNTkxLCJleHAiOjIwOTk5NTk1OTF9.KIKQ9QjspCik0QY6TGoT_mHcsK3Y_IeXcmqUo0cVhw4';
 
-                    <a id="instagram"
-                       href="#"
-                       target="_blank">
-                        Instagram
-                    </a>
-
-                    <a id="site"
-                       href="#"
-                       target="_blank">
-                        Site
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ESTATÍSTICAS -->
-
-        <section class="estatisticas">
-
-            <div class="card">
-
-                <h2 id="quantidadeObras">0</h2>
-
-                <p>Obras</p>
-
-            </div>
-
-            <div class="card">
-
-                <h2 id="seguidores">0</h2>
-
-                <p>Seguidores</p>
-
-            </div>
-
-            <div class="card">
-
-                <h2 id="seguindo">0</h2>
-
-                <p>Seguindo</p>
-
-            </div>
-
-        </section>
-
-        <!-- AÇÕES -->
-
-        <section class="acoes" id="secaoAcoes">
-
-            <a href="Perfil-edit.html" class="btn-editar">
-                Editar Perfil
-            </a>
-
-            <a href="Painel-estatisticas.html" class="btn-editar">
-                Meu Painel
-            </a>
-
-        </section>
-
-        <!-- OBRAS -->
-
-        <section class="obras">
-
-            <div class="obras-cabecalho">
-
-                <h2>Minhas Obras</h2>
-
-            </div>
-
-            <div id="listaObras" class="grid-obras"></div>
-
-        </section>
-
-    </main>
-
-    <!-- SUPABASE -->
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <script>
-
-    const SUPABASE_URL =
-        'https://zwgrjmsycbplokliovsg.supabase.co';
-
-    const SUPABASE_ANON_KEY =
-        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJIUzI1NiIsInJlZiI6Inp3Z3JqbXN5Y2JwbG9rbGlvdnNnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzODM1OTEsImV4cCI6MjA5OTk1OTU5MX0.KIKQ9QjspCik0QY6TGoT_mHcsK3Y_IeXcmqUo0cVhw4';
-
-    const supabaseClient = supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_ANON_KEY
-    );
-
-    function atualizarVisibilidadeBotaoCriar(user) {
-
-        const fabCriar = document.getElementById('fabCriar');
-
-        const btnCriarObra = document.getElementById('btnCriarObra');
-
-        const logoutBtn = document.getElementById('logoutBtn');
-
-        if (user) {
-
-            fabCriar.style.display = 'flex';
-
-            if (btnCriarObra) {
-                btnCriarObra.style.display = 'inline-block';
-            }
-
-            if (logoutBtn) {
-                logoutBtn.style.display = 'flex';
-            }
-
-        } else {
-
-            fabCriar.style.display = 'none';
-
-            if (btnCriarObra) {
-                btnCriarObra.style.display = 'none';
-            }
-
-            if (logoutBtn) {
-                logoutBtn.style.display = 'none';
-            }
-
+// Cliente Supabase
+const supabaseClient = supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY,
+    {
+        auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true
         }
+    }
+);
 
+const $ = (id) => document.getElementById(id);
+
+function atualizarLinks(id, valor) {
+    const elemento = $(id);
+
+    if (!valor) {
+        elemento.style.display = 'none';
+        return;
     }
 
-    document.addEventListener('DOMContentLoaded', async () => {
+    let endereco = valor.trim();
 
-        const fabCriar = document.getElementById('fabCriar');
+    if (id === 'instagram') {
+        endereco = endereco.replace(/^@/, '');
 
-        const urlParams = new URLSearchParams(window.location.search);
+        elemento.href = endereco.startsWith('http')
+            ? endereco
+            : `https://www.instagram.com/${endereco}`;
+    } else {
+        elemento.href = /^https?:\/\//i.test(endereco)
+            ? endereco
+            : `https://${endereco}`;
+    }
 
-        let targetUserId = urlParams.get('id');
+    elemento.style.display = 'inline-block';
+}
 
-        const { data: authData } =
-            await supabaseClient.auth.getUser();
+function atualizarBotoes(user, targetUserId) {
+    const fab = $('fabCriar');
+    const logout = $('logoutBtn');
+    const acoes = $('secaoAcoes');
 
-        let currentUser = authData?.user || null;
+    const donoDoPerfil = user && user.id === targetUserId;
 
-        atualizarVisibilidadeBotaoCriar(currentUser);
+    fab.style.display = user ? 'flex' : 'none';
+    logout.style.display = user ? 'flex' : 'none';
 
-        /* SINCRONIZAÇÃO DA SESSÃO */
+    // Só o dono pode editar o próprio perfil.
+    acoes.style.display = donoDoPerfil ? 'flex' : 'none';
+}
 
-        supabaseClient.auth.onAuthStateChange(
-            (_event, session) => {
+function mostrarMensagemObras(mensagem) {
+    const lista = $('listaObras');
+    lista.replaceChildren();
 
-                currentUser = session?.user || null;
+    const p = document.createElement('p');
+    p.className = 'mensagem-obras';
+    p.textContent = mensagem;
 
-                atualizarVisibilidadeBotaoCriar(currentUser);
+    lista.appendChild(p);
+}
 
-            }
-        );
+async function carregarPerfil() {
+    const parametros = new URLSearchParams(window.location.search);
+    let targetUserId = parametros.get('id');
 
-        /* BOTÃO CRIAR */
+    // Recupera a sessão persistida, sem forçar uma nova autenticação.
+    const { data: sessionData, error: sessionError } =
+        await supabaseClient.auth.getSession();
 
-        fabCriar.addEventListener('click', async (e) => {
+    if (sessionError) {
+        console.error('Erro ao recuperar sessão:', sessionError);
+    }
 
-            e.preventDefault();
+    let currentUser = sessionData?.session?.user || null;
 
-            const { data: freshAuth } =
-                await supabaseClient.auth.getUser();
-
-            if (!freshAuth?.user) {
-
-                window.location.href = 'Login.html';
-
-                return;
-
-            }
-
-            window.location.href = fabCriar.href;
-
-        });
-
-        /* SAIR */
-
-        const logoutBtn = document.getElementById('logoutBtn');
-
-        if (logoutBtn) {
-
-            logoutBtn.addEventListener('click', async (e) => {
-
-                e.preventDefault();
-
-                await supabaseClient.auth.signOut();
-
-                window.location.href = 'Login.html';
-
-            });
-
+    // Sem ID na URL, o perfil exibido é o do usuário logado.
+    if (!targetUserId) {
+        if (!currentUser) {
+            window.location.replace('Login.html');
+            return;
         }
 
-        /* VERIFICAÇÃO DE USUÁRIO */
+        targetUserId = currentUser.id;
+    }
 
-        if (!targetUserId) {
+    atualizarBotoes(currentUser, targetUserId);
 
-            if (!currentUser) {
+    // Atualiza os elementos caso a sessão seja alterada.
+    supabaseClient.auth.onAuthStateChange((evento, session) => {
+        currentUser = session?.user || null;
+        atualizarBotoes(currentUser, targetUserId);
 
-                window.location.href = 'Login.html';
-
-                return;
-
-            }
-
-            targetUserId = currentUser.id;
-
-        }
-
-        /* 1. BUSCAR DADOS DO PERFIL */
-
-        const { data: perfil, error: perfilError } =
-            await supabaseClient
-                .from('perfis')
-                .select('*')
-                .eq('id', targetUserId)
-                .single();
-
-        if (perfilError) {
-
-            console.error('Erro ao buscar perfil:', perfilError);
-
-            document.getElementById('nomeUsuario').textContent =
-                'Usuário não encontrado';
-
-            document.getElementById('biografia').textContent = '';
-
-        } else if (perfil) {
-
-            document.getElementById('nomeUsuario').textContent =
-                perfil.nome || 'Usuário Sem Nome';
-
-            document.getElementById('biografia').textContent =
-                perfil.biografia || 'Sem biografia cadastrada.';
-
-            document.getElementById('cidade').textContent =
-                perfil.cidade || 'Cidade não informada';
-
-            document.getElementById('pais').textContent =
-                perfil.pais || 'País não informado';
-
-            /* INSTAGRAM */
-
-            const linkInsta =
-                document.getElementById('instagram');
-
-            if (perfil.instagram) {
-
-                linkInsta.href =
-                    `https://instagram.com/${perfil.instagram.replace('@', '')}`;
-
-                linkInsta.style.display = 'inline-block';
-
-            } else {
-
-                linkInsta.style.display = 'none';
-
-            }
-
-            /* SITE */
-
-            const linkSite =
-                document.getElementById('site');
-
-            if (perfil.site) {
-
-                linkSite.href = perfil.site;
-
-                linkSite.style.display = 'inline-block';
-
-            } else {
-
-                linkSite.style.display = 'none';
-
-            }
-
-            /* FOTO DE PERFIL */
-
-            if (perfil.foto_perfil) {
-
-                document.getElementById('fotoPerfil').src =
-                    perfil.foto_perfil;
-
-            }
-
-            /* FOTO DE CAPA */
-
-            if (perfil.foto_capa) {
-
-                document.getElementById('fotoCapa').src =
-                    perfil.foto_capa;
-
-            }
-
-        }
-
-        /* 2. BUSCAR OBRAS PUBLICADAS */
-
-        const { data: obras, error: obrasError } =
-            await supabaseClient
-                .from('obras')
-                .select('*')
-                .eq('user_id', targetUserId);
-
-        const listaObrasDiv =
-            document.getElementById('listaObras');
-
-        const quantidadeObrasH2 =
-            document.getElementById('quantidadeObras');
-
-        if (!obrasError && obras) {
-
-            quantidadeObrasH2.textContent = obras.length;
-
-            if (obras.length === 0) {
-
-                listaObrasDiv.innerHTML = `
-                    <p style="
-                        color: #777;
-                        grid-column: 1 / -1;
-                        text-align: center;
-                    ">
-                        Nenhuma obra publicada ainda.
-                    </p>
-                `;
-
-            } else {
-
-                listaObrasDiv.innerHTML = '';
-
-                obras.forEach(obra => {
-
-                    const titulo =
-                        obra.titulo || 'Obra sem título';
-
-                    const descricao =
-                        obra.descricao || '';
-
-                    const imagem =
-                        obra.imagem_url ||
-                        'https://via.placeholder.com/280x220';
-
-                    const card =
-                        document.createElement('div');
-
-                    card.className = 'obra-card';
-
-                    card.innerHTML = `
-                        <img src="${imagem}" alt="${titulo}">
-
-                        <div class="conteudo">
-
-                            <h3>${titulo}</h3>
-
-                            <p>${descricao}</p>
-
-                        </div>
-                    `;
-
-                    listaObrasDiv.appendChild(card);
-
-                });
-
-            }
-
-        } else {
-
-            quantidadeObrasH2.textContent = '0';
-
-            listaObrasDiv.innerHTML = `
-                <p style="
-                    color: #777;
-                    grid-column: 1 / -1;
-                    text-align: center;
-                ">
-                    Erro ao carregar as obras.
-                </p>
-            `;
-
-        }
-
-        /* 3. BUSCAR SEGUIDORES */
-
-        const { count: totalSeguidores } =
-            await supabaseClient
-                .from('seguidores')
-                .select('*', {
-                    count: 'exact',
-                    head: true
-                })
-                .eq('seguindo_id', targetUserId);
-
-        /* 4. BUSCAR QUEM O USUÁRIO SEGUE */
-
-        const { count: totalSeguindo } =
-            await supabaseClient
-                .from('seguidores')
-                .select('*', {
-                    count: 'exact',
-                    head: true
-                })
-                .eq('seguidor_id', targetUserId);
-
-        document.getElementById('seguidores').textContent =
-            totalSeguidores || 0;
-
-        document.getElementById('seguindo').textContent =
-            totalSeguindo || 0;
-
+        // Não redireciona automaticamente ao receber eventos de sessão.
+        // Isso evita redirecionamentos inesperados durante o carregamento.
     });
 
-    </script>
+    // Botão de criação
+    $('fabCriar').addEventListener('click', async (e) => {
+        e.preventDefault();
+
+        const { data } = await supabaseClient.auth.getSession();
+
+        if (!data?.session?.user) {
+            window.location.href = 'Login.html';
+            return;
+        }
+
+        window.location.href = 'Opções-criar.html';
+    });
+
+    // Botão sair
+    $('logoutBtn').addEventListener('click', async (e) => {
+        e.preventDefault();
+
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+            console.error('Erro ao sair:', error);
+            alert('Não foi possível sair da conta. Tente novamente.');
+            return;
+        }
+
+        window.location.replace('Login.html');
+    });
+
+    // 1. CARREGAR DADOS DO PERFIL
+    const { data: perfil, error: perfilError } = await supabaseClient
+        .from('perfis')
+        .select('*')
+        .eq('id', targetUserId)
+        .single();
+
+    if (perfilError || !perfil) {
+        console.error('Erro ao buscar perfil:', perfilError);
+
+        $('nomeUsuario').textContent = 'Usuário não encontrado';
+        $('biografia').textContent = 'Não foi possível carregar este perfil.';
+        mostrarMensagemObras('Perfil não encontrado.');
+        return;
+    }
+
+    $('nomeUsuario').textContent = perfil.nome || 'Usuário Sem Nome';
+    $('biografia').textContent =
+        perfil.biografia || 'Sem biografia cadastrada.';
+
+    $('cidade').textContent =
+        perfil.cidade || 'Cidade não informada';
+
+    $('pais').textContent =
+        perfil.pais || 'País não informado';
+
+    atualizarLinks('instagram', perfil.instagram);
+    atualizarLinks('site', perfil.site);
+
+    if (perfil.foto_perfil) {
+        $('fotoPerfil').src = perfil.foto_perfil;
+    }
+
+    if (perfil.foto_capa) {
+        $('fotoCapa').src = perfil.foto_capa;
+    }
+
+    // 2. CARREGAR OBRAS
+    const { data: obras, error: obrasError } = await supabaseClient
+        .from('obras')
+        .select('*')
+        .eq('user_id', targetUserId);
+
+    if (obrasError) {
+        console.error('Erro ao carregar obras:', obrasError);
+        $('quantidadeObras').textContent = '0';
+        mostrarMensagemObras('Erro ao carregar as obras.');
+    } else {
+        const lista = $('listaObras');
+        lista.replaceChildren();
+
+        $('quantidadeObras').textContent = obras.length;
+
+        if (obras.length === 0) {
+            mostrarMensagemObras('Nenhuma obra publicada ainda.');
+        } else {
+            obras.forEach((obra) => {
+                const card = document.createElement('article');
+                card.className = 'obra-card';
+
+                const imagem = document.createElement('img');
+                imagem.src = obra.imagem_url ||
+                    'https://via.placeholder.com/280x220';
+                imagem.alt = obra.titulo || 'Obra artística';
+                imagem.loading = 'lazy';
+
+                const conteudo = document.createElement('div');
+                conteudo.className = 'conteudo';
+
+                const titulo = document.createElement('h3');
+                titulo.textContent = obra.titulo || 'Obra sem título';
+
+                const descricao = document.createElement('p');
+                descricao.textContent = obra.descricao || '';
+
+                conteudo.appendChild(titulo);
+                conteudo.appendChild(descricao);
+
+                card.appendChild(imagem);
+                card.appendChild(conteudo);
+
+                lista.appendChild(card);
+            });
+        }
+    }
+
+    // 3. CONTAR SEGUIDORES
+    const { count: totalSeguidores, error: erroSeguidores } =
+        await supabaseClient
+            .from('seguidores')
+            .select('*', { count: 'exact', head: true })
+            .eq('seguindo_id', targetUserId);
+
+    if (erroSeguidores) {
+        console.error('Erro ao contar seguidores:', erroSeguidores);
+    }
+
+    // 4. CONTAR QUEM O USUÁRIO SEGUE
+    const { count: totalSeguindo, error: erroSeguindo } =
+        await supabaseClient
+            .from('seguidores')
+            .select('*', { count: 'exact', head: true })
+            .eq('seguidor_id', targetUserId);
+
+    if (erroSeguindo) {
+        console.error('Erro ao contar seguindo:', erroSeguindo);
+    }
+
+    $('seguidores').textContent = totalSeguidores ?? 0;
+    $('seguindo').textContent = totalSeguindo ?? 0;
+}
+
+document.addEventListener('DOMContentLoaded', carregarPerfil);
+</script>
 
 </body>
 </html>
