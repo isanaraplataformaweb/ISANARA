@@ -134,39 +134,39 @@ body {
 
 @media (max-width: 768px) {
     .btn-criar-fab {
-        top: auto;
-        bottom: 24px;
-        left: 18px;
-        width: 48px;
-        height: 48px;
-        z-index: 1002;
+        top: auto !important;
+        bottom: 24px !important;
+        left: 18px !important;
+        width: 48px !important;
+        height: 48px !important;
+        z-index: 1002 !important;
     }
 
     .nav-pill {
-        top: auto;
-        bottom: 12px;
-        left: 12px;
-        right: 12px;
-        width: auto;
-        height: 72px;
-        margin: 0;
-        padding: 8px 8px 8px 54px;
-        border-radius: 999px;
-        flex-direction: row;
-        justify-content: space-around;
-        align-items: center;
-        gap: 0;
+        top: auto !important;
+        bottom: 12px !important;
+        left: 12px !important;
+        right: 12px !important;
+        width: auto !important;
+        height: 72px !important;
+        margin: 0 !important;
+        padding: 8px 8px 8px 54px !important;
+        border-radius: 999px !important;
+        flex-direction: row !important;
+        justify-content: space-around !important;
+        align-items: center !important;
+        gap: 0 !important;
     }
 
     .nav-pill a {
-        width: 40px;
-        height: 40px;
-        flex: 0 1 40px;
+        width: 40px !important;
+        height: 40px !important;
+        flex: 0 1 40px !important;
     }
 
     .nav-pill a svg {
-        width: 21px;
-        height: 21px;
+        width: 21px !important;
+        height: 21px !important;
     }
 
     .nav-pill a::after,
