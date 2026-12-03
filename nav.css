@@ -134,28 +134,39 @@ body {
 
 @media (max-width: 768px) {
     .btn-criar-fab {
-        top: 14px;
-        left: 14px;
-        width: 46px;
-        height: 46px;
+        top: auto;
+        bottom: 24px;
+        left: 18px;
+        width: 48px;
+        height: 48px;
+        z-index: 1002;
     }
 
     .nav-pill {
-        top: 70px;
-        left: 14px;
-        width: 46px;
-        padding: 14px 0;
-        gap: 18px;
+        top: auto;
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+        height: 72px;
+        margin: 0;
+        padding: 8px 8px 8px 54px;
+        border-radius: 999px;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        gap: 0;
     }
 
     .nav-pill a {
-        width: 34px;
-        height: 34px;
+        width: 40px;
+        height: 40px;
+        flex: 0 1 40px;
     }
 
     .nav-pill a svg {
-        width: 19px;
-        height: 19px;
+        width: 21px;
+        height: 21px;
     }
 
     .nav-pill a::after,
@@ -164,6 +175,32 @@ body {
     }
 
     body {
-        padding-left: 72px;
+        padding-left: 0;
+        padding-bottom: 98px;
+    }
+}
+
+@media (max-width: 420px) {
+    .btn-criar-fab {
+        bottom: 22px;
+        left: 16px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .nav-pill {
+        height: 68px;
+        padding: 7px 6px 7px 50px;
+    }
+
+    .nav-pill a {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+    }
+
+    .nav-pill a svg {
+        width: 19px;
+        height: 19px;
     }
 }
