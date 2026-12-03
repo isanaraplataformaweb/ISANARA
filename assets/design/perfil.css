@@ -1,0 +1,468 @@
+/* ============================================================
+   ISANARA — Perfil
+   Layout editorial: capa, avatar sobreposto, bio, estatísticas
+   soltas e grade de obras em 4 colunas (2 no mobile).
+   ============================================================ */
+
+@font-face {
+  font-family: "Shrikhand";
+  src: url("fonts/shrikhand-latin.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --perfil-roxo: #5e17eb;
+  --perfil-roxo-hover: #4b10c4;
+  --perfil-preto: #070709;
+  --perfil-texto: #545454;
+  --perfil-painel: #e4e6e9;
+  --perfil-capa: #919191;
+  --perfil-rosa: #ff7bac;
+  --perfil-linha: #545454;
+}
+
+body {
+  background: #ffffff;
+  color: #000000;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* ---------------- Capa ---------------- */
+.capa {
+  width: auto;
+  height: clamp(190px, 17vw, 323px);
+  margin: 28px 32px 0 24px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--perfil-capa);
+}
+
+.capa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------------- Estrutura ---------------- */
+.perfil {
+  width: min(1740px, calc(100% - 48px));
+  max-width: none;
+  margin: 0 auto;
+  padding: 0 0 clamp(56px, 6vw, 96px);
+}
+
+.perfil-topo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "foto info acoes"
+    "bio bio bio";
+  align-items: start;
+  column-gap: clamp(22px, 3vw, 56px);
+  row-gap: clamp(24px, 3vw, 40px);
+  margin-top: clamp(-150px, -9vw, -90px);
+}
+
+/* ---------------- Avatar ---------------- */
+.foto-perfil {
+  grid-area: foto;
+  width: clamp(220px, 17.5vw, 336px);
+  height: clamp(220px, 17.5vw, 336px);
+  border: clamp(14px, 1.9vw, 34px) solid #ffffff;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--perfil-capa);
+  box-shadow: none;
+  display: block;
+}
+
+/* ---------------- Identidade ---------------- */
+.informacoes {
+  grid-area: info;
+  align-self: start;
+  padding-top: clamp(6px, 1vw, 16px);
+  min-width: 0;
+}
+
+.informacoes h1 {
+  margin: 0 0 14px;
+  color: #000000;
+  font-size: clamp(1.5rem, 2.2vw, 2.15rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.redes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-bottom: 12px;
+}
+
+.redes a {
+  padding: 0;
+  background: none;
+  color: #111111;
+  font-size: clamp(0.95rem, 1.05vw, 1.12rem);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 0.2s ease;
+}
+
+.redes a:hover {
+  background: none;
+  color: var(--perfil-roxo);
+}
+
+.localizacao {
+  margin: 0;
+  color: #8a8399;
+  font-size: clamp(0.86rem, 0.95vw, 1rem);
+}
+
+/* ---------------- Ações (Editar Perfil / Meu Painel) ---------------- */
+.acoes {
+  grid-area: acoes;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 12px;
+  min-width: clamp(176px, 14vw, 246px);
+  margin: 0;
+}
+
+.btn-editar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 1.55vw, 22px) clamp(20px, 2vw, 34px);
+  border-radius: 999px;
+  background: var(--perfil-roxo);
+  color: #ffffff;
+  font-size: clamp(0.95rem, 1.1vw, 1.18rem);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.22s ease, transform 0.22s ease;
+}
+
+.btn-editar:hover {
+  background: var(--perfil-roxo-hover);
+  transform: translateY(-2px);
+}
+
+/* ---------------- Biografia ---------------- */
+.perfil-bio {
+  grid-area: bio;
+  display: grid;
+  grid-template-columns: minmax(84px, 9vw) minmax(0, 1fr);
+  column-gap: clamp(14px, 2vw, 34px);
+  align-items: start;
+  padding-top: clamp(8px, 1.4vw, 18px);
+}
+
+.perfil-bio__rotulo {
+  color: #000000;
+  font-size: clamp(0.95rem, 1.15vw, 1.22rem);
+  font-weight: 700;
+}
+
+.perfil-bio p {
+  margin: 0;
+  max-width: 1100px;
+  color: #000000;
+  font-size: clamp(0.98rem, 1.12vw, 1.2rem);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------- Estatísticas ---------------- */
+.estatisticas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: clamp(42px, 5vw, 70px) 0 0;
+  padding-top: clamp(30px, 3.6vw, 48px);
+  border-top: 4px solid var(--perfil-linha);
+}
+
+.estatisticas .card {
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: center;
+  transition: none;
+}
+
+.estatisticas .card:hover {
+  transform: none;
+}
+
+.estatisticas .card h2 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.24em;
+  margin: 0 0 clamp(10px, 1.4vw, 18px);
+  color: #000000;
+  font-size: clamp(2.6rem, 4.4vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.estatisticas .card h2::before {
+  content: "✦";
+  color: var(--perfil-rosa);
+  font-size: 0.6em;
+  transform: translateY(-0.06em);
+}
+
+.estatisticas .card p {
+  margin: 0;
+  color: var(--perfil-texto);
+  font-size: clamp(0.92rem, 1.15vw, 1.4rem);
+}
+
+/* ---------------- Obras ---------------- */
+.obras {
+  margin-top: clamp(48px, 6vw, 92px);
+}
+
+.obras .obras-cabecalho {
+  display: block;
+  margin: 0 0 clamp(28px, 4vw, 54px);
+  padding: 0;
+  border-top: 4px solid var(--perfil-linha);
+}
+
+.obras-cabecalho h2 {
+  margin: 0.06em 0 0;
+  color: #000000;
+  font-family: "Shrikhand", "Segoe UI", sans-serif;
+  font-size: clamp(2.4rem, 6.4vw, 7rem);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+}
+
+.grid-obras,
+.grid-galeria {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(22px, 4.6vw, 90px);
+  width: 100%;
+  max-width: 1589px;
+}
+
+/* Card: 70% imagem roxa + painel cinza + faixa roxa inferior */
+.obra-card {
+  display: grid;
+  grid-template-rows: 70% 1fr;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--perfil-roxo);
+  box-shadow: none;
+  transition: transform 0.25s ease;
+}
+
+.obra-card:hover {
+  transform: translateY(-4px);
+  box-shadow: none;
+}
+
+.obra-card > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: var(--perfil-roxo);
+}
+
+.obra-card .conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  min-height: 0;
+  margin: 0 7.4% 5.4%;
+  padding: 0 6%;
+  background: var(--perfil-painel);
+  border-radius: 12px;
+}
+
+.obra-card h3 {
+  max-width: 100%;
+  margin: 0;
+  color: var(--perfil-texto);
+  font-size: clamp(0.88rem, 1.15vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* A referência mostra apenas o título no card do perfil */
+.obra-card p {
+  display: none;
+}
+
+/* ---------------- Tablet ---------------- */
+@media (max-width: 1200px) {
+  .grid-obras,
+  .grid-galeria {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .perfil-topo {
+    margin-top: -120px;
+  }
+
+  .foto-perfil {
+    width: 240px;
+    height: 240px;
+    border-width: 22px;
+  }
+}
+
+/* ---------------- Mobile ---------------- */
+@media (max-width: 900px) {
+  .capa {
+    height: clamp(160px, 38vw, 280px);
+    margin: 18px 18px 0;
+    border-radius: 12px;
+  }
+
+  .perfil {
+    width: calc(100% - 36px);
+  }
+
+  .perfil-topo {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "foto acoes"
+      "info info"
+      "bio bio";
+    column-gap: clamp(14px, 4vw, 30px);
+    row-gap: clamp(14px, 3vw, 24px);
+    margin-top: clamp(-120px, -12vw, -68px);
+  }
+
+  .foto-perfil {
+    width: clamp(100px, 24vw, 168px);
+    height: clamp(100px, 24vw, 168px);
+    border-width: clamp(5px, 1.3vw, 12px);
+  }
+
+  .informacoes {
+    padding-top: 0;
+  }
+
+  .informacoes h1 {
+    margin-bottom: 10px;
+    font-size: clamp(1.3rem, 4.6vw, 1.85rem);
+  }
+
+  .redes {
+    gap: 6px 16px;
+  }
+
+  .acoes {
+    flex-direction: column;
+    align-items: stretch;
+    justify-self: end;
+    width: clamp(128px, 34vw, 210px);
+    min-width: 0;
+  }
+
+  .btn-editar {
+    padding: clamp(9px, 1.6vw, 14px) clamp(12px, 2vw, 20px);
+    font-size: clamp(0.72rem, 2.4vw, 0.98rem);
+  }
+
+  .perfil-bio {
+    grid-template-columns: 1fr;
+    row-gap: 6px;
+    padding-top: 4px;
+  }
+
+  .perfil-bio p {
+    font-size: clamp(0.9rem, 2.9vw, 1.05rem);
+    line-height: 1.55;
+  }
+
+  .estatisticas {
+    margin-top: clamp(30px, 7vw, 46px);
+    padding-top: clamp(22px, 5vw, 34px);
+    border-top-width: 3px;
+  }
+
+  .estatisticas .card h2 {
+    font-size: clamp(1.9rem, 8.4vw, 3.2rem);
+    margin-bottom: 8px;
+  }
+
+  .estatisticas .card p {
+    font-size: clamp(0.78rem, 3vw, 1rem);
+  }
+
+  .obras {
+    margin-top: clamp(36px, 9vw, 56px);
+  }
+
+  .obras .obras-cabecalho {
+    margin-bottom: clamp(20px, 5vw, 32px);
+    border-top-width: 3px;
+  }
+
+  .obras-cabecalho h2 {
+    font-size: clamp(2rem, 9vw, 3.6rem);
+  }
+
+  .grid-obras,
+  .grid-galeria {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 4.5vw, 28px);
+  }
+
+  .obra-card {
+    border-radius: 12px;
+  }
+
+  .obra-card .conteudo {
+    margin: 0 7% 5.5%;
+    padding: 0 6%;
+    border-radius: 10px;
+  }
+
+  .obra-card h3 {
+    font-size: clamp(0.72rem, 2.7vw, 0.98rem);
+  }
+}
+
+@media (max-width: 420px) {
+  .obra-card h3 {
+    font-size: 0.7rem;
+  }
+
+  .btn-editar {
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .obra-card,
+  .btn-editar,
+  .redes a {
+    transition: none;
+  }
+}
