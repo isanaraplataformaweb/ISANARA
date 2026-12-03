@@ -82,13 +82,13 @@ body {
 
 .perfil-topo {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas:
-    "foto info acoes"
-    "bio bio bio";
-  align-items: start;
+    "foto info"
+    "bio bio";
+  align-items: center;
   column-gap: clamp(22px, 3vw, 56px);
-  row-gap: clamp(24px, 3vw, 40px);
+  row-gap: clamp(18px, 2.5vw, 32px);
   margin-top: clamp(24px, 3vw, 42px);
 }
 
@@ -108,8 +108,8 @@ body {
 /* ---------------- Identidade ---------------- */
 .informacoes {
   grid-area: info;
-  align-self: start;
-  padding-top: clamp(6px, 1vw, 16px);
+  align-self: center;
+  padding-top: 0;
   min-width: 0;
 }
 
@@ -127,7 +127,7 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 20px;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .redes a {
@@ -153,36 +153,10 @@ body {
   font-size: clamp(0.86rem, 0.95vw, 1rem);
 }
 
-/* ---------------- Ações (Editar Perfil / Meu Painel) ---------------- */
-.acoes {
-  grid-area: acoes;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: flex-start;
-  gap: 12px;
-  min-width: clamp(176px, 14vw, 246px);
-  margin: 0;
-}
-
+/* Os antigos botões foram substituídos pelo ícone de engrenagem na capa. */
+.acoes,
 .btn-editar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(14px, 1.55vw, 22px) clamp(20px, 2vw, 34px);
-  border-radius: 999px;
-  background: var(--perfil-roxo);
-  color: #ffffff;
-  font-size: clamp(0.95rem, 1.1vw, 1.18rem);
-  font-weight: 700;
-  text-align: center;
-  text-decoration: none;
-  transition: background 0.22s ease, transform 0.22s ease;
-}
-
-.btn-editar:hover {
-  background: var(--perfil-roxo-hover);
-  transform: translateY(-2px);
+  display: none !important;
 }
 
 /* ---------------- Biografia ---------------- */
@@ -390,12 +364,13 @@ body {
   }
 
   .perfil-topo {
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: 1fr;
     grid-template-areas:
-      "foto acoes"
-      "info info"
-      "bio bio";
-    column-gap: clamp(14px, 4vw, 30px);
+      "foto"
+      "info"
+      "bio";
+    justify-items: start;
+    column-gap: 0;
     row-gap: clamp(14px, 3vw, 24px);
     margin-top: clamp(18px, 5vw, 28px);
   }
@@ -408,6 +383,7 @@ body {
 
   .informacoes {
     padding-top: 0;
+    width: 100%;
   }
 
   .informacoes h1 {
