@@ -300,6 +300,7 @@
         </div>
     </main>
 
+   <script src="avatar.js"></script>
    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const SUPABASE_URL = 'https://zwgrjmsycbplokliovsg.supabase.co';
@@ -338,7 +339,7 @@
     galeriaContainer.innerHTML = '';
     
     obras.forEach(obra => {
-      const autor = obra.perfis || { id: '', nome: 'Artista Anônimo', foto_perfil: 'https://via.placeholder.com/40' };
+      const autor = obra.perfis || { id: '', nome: 'Artista Anônimo', foto_perfil: null };
       
       const cardHTML = `
         <div class="obra-card" onclick="window.location.href='Obras.html?id=${obra.id}'" style="cursor:pointer;">
@@ -347,7 +348,7 @@
             <h3>${obra.titulo}</h3>
             <p class="descricao">${obra.descricao || ''}</p>
             <div class="autor-tag" onclick="event.stopPropagation(); window.location.href='Perfil-Publico.html?id=${autor.id}'" style="cursor:pointer;">
-              <img src="${autor.foto_perfil || 'https://via.placeholder.com/40'}" class="autor-avatar" alt="Avatar">
+              <img src="${ISANARAAvatar.source(autor.nome, autor.foto_perfil)}" class="autor-avatar" alt="Avatar de ${autor.nome}">
               <span>${autor.nome}</span>
             </div>
           </div>
@@ -385,7 +386,7 @@
       perfis.forEach(perfil => {
         containerResultados.innerHTML += `
           <a href="Perfil-Publico.html?id=${perfil.id}" class="resultado-item">
-            <img src="${perfil.foto_perfil || 'https://via.placeholder.com/35'}" class="resultado-avatar">
+            <img src="${ISANARAAvatar.source(perfil.nome, perfil.foto_perfil)}" class="resultado-avatar" alt="Avatar de ${perfil.nome}">
             <span style="font-weight: 600; font-size: 14px;">${perfil.nome}</span>
           </a>
         `;

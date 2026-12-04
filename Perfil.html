@@ -493,7 +493,7 @@
     <!-- PERFIL -->
     <main class="perfil">
         <section class="perfil-topo">
-            <img id="fotoPerfil" class="foto-perfil" src="https://via.placeholder.com/220" alt="Foto do usuário">
+            <img id="fotoPerfil" class="foto-perfil" alt="Foto do usuário">
 
             <div class="informacoes">
                 <h1 id="nomeUsuario">Carregando...</h1>
@@ -536,6 +536,7 @@
         </section>
     </main>
 
+<script src="avatar.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const SUPABASE_URL = 'https://zwgrjmsycbplokliovsg.supabase.co';
@@ -615,7 +616,8 @@
       document.getElementById('nomeUsuario').textContent = 'Usuário não encontrado';
       document.getElementById('biografia').textContent = '';
     } else if (perfil) {
-      document.getElementById('nomeUsuario').textContent = perfil.nome || 'Usuário Sem Nome';
+      const nomePerfil = perfil.nome || 'Usuário Sem Nome';
+      document.getElementById('nomeUsuario').textContent = nomePerfil;
       document.getElementById('biografia').textContent = perfil.biografia || 'Sem biografia cadastrada.';
 
       document.getElementById('cidade').textContent = perfil.cidade || 'Cidade não informada';
@@ -637,9 +639,9 @@
         linkSite.style.display = 'none';
       }
 
-      if (perfil.foto_perfil) {
-        document.getElementById('fotoPerfil').src = perfil.foto_perfil;
-      }
+      const fotoPerfil = document.getElementById('fotoPerfil');
+      fotoPerfil.src = ISANARAAvatar.source(nomePerfil, perfil.foto_perfil);
+      fotoPerfil.alt = perfil.foto_perfil ? `Foto de ${nomePerfil}` : `Avatar de ${nomePerfil}`;
       if (perfil.foto_capa) {
         document.getElementById('fotoCapa').src = perfil.foto_capa;
       }

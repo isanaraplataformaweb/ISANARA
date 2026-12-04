@@ -378,7 +378,7 @@
             
             <div class="cartao-artista">
                 <a id="linkPerfilArtista" href="#" class="artista-info-esquerda">
-                    <img id="avatarArtista" src="https://via.placeholder.com/50" alt="Avatar">
+                    <img id="avatarArtista" alt="Avatar">
                     <div class="meta-artista">
                         <p>Artista Criador</p>
                         <h4 id="nomeArtista">Nome do Artista</h4>
@@ -426,6 +426,7 @@
         </div>
     </div>
 
+    <script src="avatar.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
       const SUPABASE_URL = 'https://zwgrjmsycbplokliovsg.supabase.co';
@@ -459,8 +460,11 @@
         document.getElementById('tituloObra').textContent = obra.titulo;
         document.getElementById('descricaoObra').textContent = obra.descricao || 'Sem descrição.';
         document.getElementById('imgObra').src = obra.imagem_url;
-        document.getElementById('nomeArtista').textContent = obra.perfis?.nome || 'Artista Anônimo';
-        document.getElementById('avatarArtista').src = obra.perfis?.foto_perfil || 'https://via.placeholder.com/50';
+        const nomeArtista = obra.perfis?.nome || 'Artista Anônimo';
+        document.getElementById('nomeArtista').textContent = nomeArtista;
+        const avatarArtista = document.getElementById('avatarArtista');
+        avatarArtista.src = ISANARAAvatar.source(nomeArtista, obra.perfis?.foto_perfil);
+        avatarArtista.alt = obra.perfis?.foto_perfil ? `Foto de ${nomeArtista}` : `Avatar de ${nomeArtista}`;
         
         if (obra.perfis?.id) {
           document.getElementById('linkPerfilArtista').href = `Perfil-Publico.html?id=${obra.perfis.id}`;
@@ -656,7 +660,7 @@
             comentarios.forEach(c => {
               comentariosContainer.innerHTML += `
                 <div class="comentario-item">
-                  <img src="${c.perfis?.foto_perfil || 'https://via.placeholder.com/30'}" class="comentario-avatar">
+                  <img src="${ISANARAAvatar.source(c.perfis?.nome || 'Usuário', c.perfis?.foto_perfil)}" class="comentario-avatar" alt="Avatar de ${c.perfis?.nome || 'Usuário'}">
                   <div>
                     <strong>${c.perfis?.nome || 'Usuário'}:</strong>
                     <span>${c.conteudo}</span>
