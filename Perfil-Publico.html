@@ -50,6 +50,21 @@
             border: 3px solid #6c63ff;
             flex-shrink: 0;
         }
+        .foto-perfil-inicial {
+            width: 100px;
+            height: 100px;
+            display: grid;
+            place-items: center;
+            border: 3px solid #6c63ff;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: linear-gradient(145deg, #8279ff, #5148d7);
+            color: white;
+            font-size: 40px;
+            font-weight: 700;
+            line-height: 1;
+            text-transform: uppercase;
+        }
         .info-perfil h1 {
             font-size: 26px;
             color: #222;
@@ -328,11 +343,12 @@
           .select('*', { count: 'exact', head: true })
           .eq('seguidor_id', perfilId);
 
+        const nomePerfil = perfil.nome?.trim() || 'Nome não informado';
         containerPerfil.innerHTML = `
           <div class="perfil-esquerda">
-            <img src="${perfil.foto_perfil || 'https://via.placeholder.com/100'}" alt="Foto de Perfil">
+            <div id="avatarPerfil"></div>
             <div class="info-perfil">
-              <h1>${perfil.nome || 'Nome não informado'}</h1>
+              <h1>${nomePerfil}</h1>
               <p>${perfil.bio || 'Este usuário ainda não adicionou uma biografia.'}</p>
               <div class="estatisticas-seguidores">
                 <span><strong>${totalSeguidores || 0}</strong> Seguidores</span>
@@ -342,6 +358,21 @@
           </div>
           <button id="btnSeguirPerfilPagina" class="btn-seguir-perfil escondido">Seguir</button>
         `;
+
+        const avatarPerfil = document.getElementById('avatarPerfil');
+        if (perfil.foto_perfil) {
+          const foto = document.createElement('img');
+          foto.src = perfil.foto_perfil;
+          foto.alt = `Foto de ${nomePerfil}`;
+          avatarPerfil.replaceWith(foto);
+        } else {
+          const avatarInicial = document.createElement('div');
+          avatarInicial.className = 'foto-perfil-inicial';
+          avatarInicial.setAttribute('role', 'img');
+          avatarInicial.setAttribute('aria-label', `Avatar de ${nomePerfil}`);
+          avatarInicial.textContent = Array.from(nomePerfil)[0].toLocaleUpperCase('pt-BR');
+          avatarPerfil.replaceWith(avatarInicial);
+        }
 
         if (user && user.id !== perfilId) {
           const btnSeguirPerfil = document.getElementById('btnSeguirPerfilPagina');
