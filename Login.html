@@ -6,251 +6,388 @@
 <title>Login - ISANARA</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "Segoe UI", sans-serif;
-}
-
-body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(135deg, #081c3d 0%, #691eff 45%, #71c6f1 100%);
-    background-size: cover;
-    background-position: center;
-    padding: 20px;
-}
-
-.container {
-    width: 100%;
-    max-width: 430px;
-}
-
-.card {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 24px;
-    overflow: hidden;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-}
-
-.header {
-    text-align: center;
-    padding: 30px 25px 20px;
-    color: white;
-    font-family: 'Merriweather', 'Georgia', serif;
-}
-
-.header h1 {
-    font-size: 2rem;
-    margin-bottom: 8px;
-}
-
-.header p {
-    opacity: 0.85;
-    font-size: 0.95rem;
-}
-
-.tabs {
-    display: flex;
-    margin: 0 20px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-.tab-btn {
-    flex: 1;
-    padding: 14px;
-    border: none;
-    background: transparent;
-    color: white;
-    cursor: pointer;
-    font-size: 1rem;
-    transition: 0.3s;
-}
-
-.tab-btn.active {
-    background: rgba(255, 255, 255, 0.2);
-    font-weight: bold;
-}
-
-.forms {
-    padding: 25px;
-}
-
-.form {
-    display: none;
-}
-
-.form.active {
-    display: block;
-}
-
-.form-group {
-    margin-bottom: 16px;
-}
-
-label {
-    display: block;
-    color: white;
-    margin-bottom: 6px;
-    font-size: 0.9rem;
-}
-
-.input-wrapper {
-    position: relative;
-    width: 100%;
-}
-
-input {
-    width: 100%;
-    padding: 13px 45px 13px 13px; /* Espaço à direita para o botão do olho */
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.12);
-    color: white;
-    outline: none;
-}
-
-input::placeholder {
-    color: rgba(255, 255, 255, 0.6);
-}
-
-input:focus {
-    border-color: #c084fc;
-    box-shadow: 0 0 12px rgba(192, 132, 252, 0.4);
-}
-
-.toggle-password {
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 1.1rem;
-    padding: 5px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.2s;
-}
-
-.toggle-password:hover {
-    color: white;
-}
-
-.btn {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 12px;
-    background: #1100a8;
-    color: white;
-    font-size: 1.2rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(236, 209, 72, 0.35);
-}
-
-.footer-text {
-    text-align: center;
-    margin-top: 15px;
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 0.85rem;
-}
-
-.error {
-    color: #fecaca;
-    font-size: 0.85rem;
-    margin-top: 10px;
-    text-align: center;
-}
-
-@media (max-width: 480px) {
-    .header h1 {
-        font-size: 1.6rem;
+    :root {
+        color-scheme: light;
+        font-family: Inter, "Segoe UI", sans-serif;
+        color: #18213d;
+        background: #f3f5fb;
+        font-synthesis: none;
     }
-    .forms {
-        padding: 18px;
+
+    * { box-sizing: border-box; }
+
+    body {
+        min-height: 100vh;
+        margin: 0;
+        padding: 28px;
+        display: grid;
+        place-items: center;
+        background:
+            radial-gradient(ellipse at 12% 12%, rgba(114, 94, 242, .13), transparent 35%),
+            radial-gradient(ellipse at 90% 88%, rgba(73, 184, 190, .12), transparent 32%),
+            #f3f5fb;
     }
-}
+
+    a { color: inherit; }
+
+    .home-link {
+        position: fixed;
+        top: 26px;
+        left: 30px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #4b5571;
+        font-size: .92rem;
+        font-weight: 650;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+    .home-link:hover { color: #6755dc; }
+    .home-link svg { width: 18px; height: 18px; }
+
+    .layout {
+        width: min(100%, 920px);
+        min-height: 570px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid rgba(31, 41, 75, .08);
+        border-radius: 28px;
+        box-shadow: 0 28px 80px rgba(37, 45, 86, .14);
+    }
+
+    .brand-panel {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+        padding: 48px;
+        color: #fff;
+        background: linear-gradient(145deg, #20264d 2%, #443a91 58%, #7057da 100%);
+    }
+
+    .brand-panel::before,
+    .brand-panel::after {
+        position: absolute;
+        content: "";
+        border: 1px solid rgba(255, 255, 255, .13);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .brand-panel::before {
+        width: 340px;
+        height: 340px;
+        right: -155px;
+        top: 110px;
+    }
+
+    .brand-panel::after {
+        width: 260px;
+        height: 260px;
+        right: -115px;
+        top: 150px;
+    }
+
+    .brand, .brand-copy, .brand-note { position: relative; z-index: 1; }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.1rem;
+        font-weight: 800;
+        letter-spacing: .14em;
+    }
+
+    .brand-mark {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, .4);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, .13);
+        font-family: Georgia, serif;
+        font-size: 1.35rem;
+        letter-spacing: 0;
+    }
+
+    .brand-copy { max-width: 350px; margin: auto 0; padding: 48px 0; }
+    .eyebrow {
+        margin: 0 0 14px;
+        color: #c9c3ff;
+        font-size: .75rem;
+        font-weight: 750;
+        letter-spacing: .17em;
+        text-transform: uppercase;
+    }
+
+    .brand-copy h2 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.4rem, 5vw, 3.45rem);
+        font-weight: 500;
+        letter-spacing: -.045em;
+        line-height: 1.08;
+    }
+
+    .brand-copy p {
+        max-width: 315px;
+        margin: 18px 0 0;
+        color: rgba(255, 255, 255, .76);
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    .brand-note { color: rgba(255, 255, 255, .65); font-size: .82rem; }
+
+    .auth-panel { padding: 52px clamp(28px, 5vw, 58px); display: flex; flex-direction: column; justify-content: center; }
+    .header { margin-bottom: 28px; }
+    .header h1 { margin: 0 0 9px; font-size: 1.9rem; letter-spacing: -.04em; }
+    .header p { margin: 0; color: #707995; font-size: .95rem; line-height: 1.55; }
+
+    .tabs {
+        display: flex;
+        gap: 5px;
+        margin: 0 0 24px;
+        padding: 5px;
+        border-radius: 12px;
+        background: #f2f3f9;
+    }
+
+    .tab-btn {
+        flex: 1;
+        padding: 11px 14px;
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        color: #69718c;
+        cursor: pointer;
+        font: inherit;
+        font-size: .9rem;
+        font-weight: 650;
+        transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+
+    .tab-btn.active { background: #fff; color: #40378f; box-shadow: 0 2px 8px rgba(35, 40, 78, .08); }
+    .tabs[hidden] { display: none; }
+    .forms { width: 100%; }
+    .form { display: none; }
+    .form.active { display: block; }
+    .form-group { margin-bottom: 17px; }
+
+    label { display: block; margin-bottom: 7px; color: #303955; font-size: .85rem; font-weight: 650; }
+    .input-wrapper { position: relative; }
+
+    input {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 14px;
+        border: 1px solid #dfe3ef;
+        border-radius: 10px;
+        outline: none;
+        background: #fff;
+        color: #202744;
+        font: inherit;
+        font-size: .92rem;
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .input-wrapper input { padding-right: 48px; }
+    input::placeholder { color: #a0a7ba; }
+    input:focus { border-color: #7765df; box-shadow: 0 0 0 3px rgba(119, 101, 223, .14); }
+
+    .toggle-password {
+        position: absolute;
+        top: 50%;
+        right: 10px;
+        transform: translateY(-50%);
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: #757d96;
+        cursor: pointer;
+        font-size: 1rem;
+    }
+
+    .toggle-password:hover { background: #f2f3f9; color: #41388e; }
+
+    .btn {
+        width: 100%;
+        min-height: 49px;
+        padding: 12px 16px;
+        border: 0;
+        border-radius: 10px;
+        background: linear-gradient(100deg, #433a99, #6b58d5);
+        box-shadow: 0 7px 16px rgba(79, 65, 171, .2);
+        color: #fff;
+        cursor: pointer;
+        font: inherit;
+        font-size: .95rem;
+        font-weight: 700;
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(79, 65, 171, .28); }
+    .btn:disabled { cursor: wait; opacity: .7; transform: none; }
+
+    .form-links { display: flex; justify-content: flex-end; margin: -5px 0 18px; }
+    .text-link, .back-link {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: #5649b1;
+        cursor: pointer;
+        font: inherit;
+        font-size: .85rem;
+        font-weight: 650;
+        text-decoration: none;
+    }
+
+    .text-link:hover, .back-link:hover { color: #322875; text-decoration: underline; }
+    .back-link { display: inline-block; margin-top: 17px; }
+    .status { min-height: 21px; margin: 14px 0 0; color: #727a92; font-size: .84rem; line-height: 1.5; text-align: center; }
+    .status.error { color: #b4233b; }
+    .status.success { color: #16794a; }
+
+    button:focus-visible, a:focus-visible { outline: 3px solid #a69bef; outline-offset: 3px; }
+
+    @media (max-width: 700px) {
+        body { padding: 78px 16px 24px; }
+        .home-link { top: 22px; left: 20px; }
+        .layout { width: min(100%, 470px); min-height: 0; grid-template-columns: 1fr; border-radius: 22px; }
+        .brand-panel { min-height: 185px; padding: 24px 28px; }
+        .brand-copy { padding: 22px 0 6px; }
+        .brand-copy h2 { font-size: 2rem; }
+        .brand-copy p, .brand-note { display: none; }
+        .brand-panel::before { width: 220px; height: 220px; right: -105px; top: 20px; }
+        .brand-panel::after { width: 165px; height: 165px; right: -78px; top: 48px; }
+        .auth-panel { padding: 30px 28px 34px; }
+        .header { margin-bottom: 22px; }
+        .header h1 { font-size: 1.65rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
 </style>
 </head>
 <body>
+    <a class="home-link" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"></path><path d="M9 12h12"></path>
+        </svg>
+        Voltar para o início
+    </a>
 
-<div class="container">
-    <div class="card">
-        <div class="header">
-            <h1>Bem-vindo!</h1>
-            <p>Acesse ou crie sua conta para explorar o ISANARA.</p>
-        </div>
+    <main class="layout">
+        <aside class="brand-panel">
+            <div class="brand"><span class="brand-mark">I</span><span>ISANARA</span></div>
+            <div class="brand-copy">
+                <p class="eyebrow">Arte que aproxima</p>
+                <h2>Um espaço para sua criatividade.</h2>
+                <p>Entre para descobrir, compartilhar e celebrar a arte da nossa comunidade.</p>
+            </div>
+            <div class="brand-note">Sua comunidade criativa em Mossoró.</div>
+        </aside>
 
-        <div class="tabs">
-            <button class="tab-btn active" onclick="switchTab('login')">Login</button>
-            <button class="tab-btn" onclick="switchTab('register')">Cadastro</button>
-        </div>
+        <section class="auth-panel" aria-label="Acesso à conta">
+            <div class="header">
+                <h1 id="pageTitle">Bem-vindo de volta</h1>
+                <p id="pageSubtitle">Acesse sua conta para explorar o ISANARA.</p>
+            </div>
 
-        <div class="forms">
-            <!-- LOGIN -->
-            <form id="loginForm" class="form active">
-                <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" name="login_email" placeholder="Digite seu email" required>
-                </div>
-                <div class="form-group">
-                    <label>Senha</label>
-                    <div class="input-wrapper">
-                        <input type="password" id="login_senha" name="login_senha" placeholder="Digite sua senha" required>
-                        <button type="button" class="toggle-password" onclick="togglePassword('login_senha', this)">👁️</button>
+            <div class="tabs" id="authTabs" role="tablist" aria-label="Acesso ou cadastro">
+                <button class="tab-btn active" type="button" role="tab" aria-selected="true" onclick="switchTab('login')">Entrar</button>
+                <button class="tab-btn" type="button" role="tab" aria-selected="false" onclick="switchTab('register')">Criar conta</button>
+            </div>
+
+            <div class="forms">
+                <form id="loginForm" class="form active">
+                    <div class="form-group">
+                        <label for="login_email">E-mail</label>
+                        <input type="email" id="login_email" name="login_email" placeholder="voce@exemplo.com" autocomplete="email" required>
                     </div>
-                </div>
-                <button type="submit" class="btn">Entrar</button>
-                <div class="footer-text" id="loginStatus">Bem-vindo de volta!</div>
-            </form>
+                    <div class="form-group">
+                        <label for="login_senha">Senha</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="login_senha" name="login_senha" placeholder="Digite sua senha" autocomplete="current-password" required>
+                            <button type="button" class="toggle-password" aria-label="Mostrar senha" onclick="togglePassword('login_senha', this)">◉</button>
+                        </div>
+                    </div>
+                    <div class="form-links"><button class="text-link" id="forgotPasswordLink" type="button">Esqueci minha senha</button></div>
+                    <button type="submit" class="btn">Entrar na minha conta</button>
+                    <p class="status" id="loginStatus" role="status" aria-live="polite">Bem-vindo de volta!</p>
+                </form>
 
-            <!-- CADASTRO -->
-            <form id="registerForm" class="form">
-                <div class="form-group">
-                    <label>Nome Completo</label>
-                    <input type="text" name="cad_name" placeholder="Seu nome completo" required>
-                </div>
-                <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" name="cad_email" placeholder="Seu email" required>
-                </div>
-                <div class="form-group">
-                    <label>Senha</label>
-                    <div class="input-wrapper">
-                        <input type="password" id="password" name="cad_senha" placeholder="Crie uma senha" required>
-                        <button type="button" class="toggle-password" onclick="togglePassword('password', this)">👁️</button>
+                <form id="registerForm" class="form">
+                    <div class="form-group">
+                        <label for="cad_name">Nome completo</label>
+                        <input type="text" id="cad_name" name="cad_name" placeholder="Seu nome completo" autocomplete="name" required>
                     </div>
-                </div>
-                <div class="form-group">
-                    <label>Confirmar Senha</label>
-                    <div class="input-wrapper">
-                        <input type="password" id="confirmPassword" placeholder="Confirme sua senha" required>
-                        <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword', this)">👁️</button>
+                    <div class="form-group">
+                        <label for="cad_email">E-mail</label>
+                        <input type="email" id="cad_email" name="cad_email" placeholder="voce@exemplo.com" autocomplete="email" required>
                     </div>
-                </div>
-                <button type="submit" class="btn">Criar Conta</button>
-                <div id="registerError" class="error"></div>
-            </form>
-        </div>
-    </div>
-</div>
+                    <div class="form-group">
+                        <label for="password">Senha</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="password" name="cad_senha" placeholder="Crie uma senha" autocomplete="new-password" minlength="6" required>
+                            <button type="button" class="toggle-password" aria-label="Mostrar senha" onclick="togglePassword('password', this)">◉</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirmar senha</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="confirmPassword" placeholder="Digite a senha novamente" autocomplete="new-password" minlength="6" required>
+                            <button type="button" class="toggle-password" aria-label="Mostrar senha" onclick="togglePassword('confirmPassword', this)">◉</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Criar minha conta</button>
+                    <p id="registerError" class="status" role="status" aria-live="polite"></p>
+                </form>
+
+                <form id="recoveryRequestForm" class="form">
+                    <div class="form-group">
+                        <label for="recovery_email">E-mail da sua conta</label>
+                        <input type="email" id="recovery_email" name="recovery_email" placeholder="voce@exemplo.com" autocomplete="email" required>
+                    </div>
+                    <button type="submit" class="btn">Enviar link de recuperação</button>
+                    <p class="status" id="recoveryRequestStatus" role="status" aria-live="polite"></p>
+                    <button class="back-link" type="button" onclick="switchView('login')">← Voltar para o login</button>
+                </form>
+
+                <form id="recoveryUpdateForm" class="form">
+                    <div class="form-group">
+                        <label for="newPassword">Nova senha</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="newPassword" autocomplete="new-password" minlength="6" placeholder="Digite sua nova senha" required>
+                            <button type="button" class="toggle-password" aria-label="Mostrar senha" onclick="togglePassword('newPassword', this)">◉</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmNewPassword">Confirmar nova senha</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="confirmNewPassword" autocomplete="new-password" minlength="6" placeholder="Digite a senha novamente" required>
+                            <button type="button" class="toggle-password" aria-label="Mostrar senha" onclick="togglePassword('confirmNewPassword', this)">◉</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Salvar nova senha</button>
+                    <p class="status" id="recoveryUpdateStatus" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -258,126 +395,203 @@ input:focus {
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp3Z3JqbXN5Y2JwbG9rbGlvdnNnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzODM1OTEsImV4cCI6MjA5OTk1OTU5MX0.KIKQ9QjspCik0QY6TGoT_mHcsK3Y_IeXcmqUo0cVhw4'; 
   const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    document.addEventListener('DOMContentLoaded', () => {
-        document.getElementById('loginForm').addEventListener('submit', handleLogin);
-        document.getElementById('registerForm').addEventListener('submit', handleRegister);
+    const forms = {
+        login: document.getElementById('loginForm'),
+        register: document.getElementById('registerForm'),
+        request: document.getElementById('recoveryRequestForm'),
+        update: document.getElementById('recoveryUpdateForm')
+    };
+
+    document.getElementById('loginForm').addEventListener('submit', handleLogin);
+    document.getElementById('registerForm').addEventListener('submit', handleRegister);
+    document.getElementById('recoveryRequestForm').addEventListener('submit', handleRecoveryRequest);
+    document.getElementById('recoveryUpdateForm').addEventListener('submit', handlePasswordUpdate);
+    document.getElementById('forgotPasswordLink').addEventListener('click', () => {
+        document.getElementById('recovery_email').value = document.getElementById('login_email').value.trim();
+        switchView('request');
     });
 
+    supabaseClient.auth.onAuthStateChange((event) => {
+        if (event === 'PASSWORD_RECOVERY') switchView('update');
+    });
+
+    function switchView(view) {
+        Object.values(forms).forEach((form) => form.classList.remove('active'));
+        forms[view].classList.add('active');
+
+        const tabs = document.getElementById('authTabs');
+        const tabButtons = tabs.querySelectorAll('.tab-btn');
+        const title = document.getElementById('pageTitle');
+        const subtitle = document.getElementById('pageSubtitle');
+        tabs.hidden = view === 'request' || view === 'update';
+
+        if (view === 'register') {
+            title.textContent = 'Crie sua conta';
+            subtitle.textContent = 'Faça parte da comunidade criativa ISANARA.';
+        } else if (view === 'request') {
+            title.textContent = 'Recuperar senha';
+            subtitle.textContent = 'Enviaremos um link para você criar uma nova senha.';
+        } else if (view === 'update') {
+            title.textContent = 'Nova senha';
+            subtitle.textContent = 'Escolha uma senha segura para sua conta.';
+        } else {
+            title.textContent = 'Bem-vindo de volta';
+            subtitle.textContent = 'Acesse sua conta para explorar o ISANARA.';
+        }
+
+        tabButtons.forEach((button, index) => {
+            const active = (view === 'login' && index === 0) || (view === 'register' && index === 1);
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-selected', String(active));
+        });
+    }
+
     function switchTab(tab) {
-        const loginForm = document.getElementById('loginForm');
-        const registerForm = document.getElementById('registerForm');
-        const tabs = document.querySelectorAll('.tab-btn');
-        const headerTitle = document.querySelector('.header h1');
-        const headerSubtitle = document.querySelector('.header p');
-
-        if (tab === 'login') {
-            loginForm.classList.add('active');
-            registerForm.classList.remove('active');
-            tabs[0].classList.add('active');
-            tabs[1].classList.remove('active');
-            headerTitle.textContent = 'Bem-vindo!';
-            headerSubtitle.textContent = 'Acesse sua conta para explorar o ISANARA.';
-        } else {
-            registerForm.classList.add('active');
-            loginForm.classList.remove('active');
-            tabs[1].classList.add('active');
-            tabs[0].classList.remove('active');
-            headerTitle.textContent = 'Registre-se!';
-            headerSubtitle.textContent = 'Crie sua conta para explorar o ISANARA.';
-        }
+        switchView(tab);
     }
 
-    // Função para alternar a visibilidade da senha
-    function togglePassword(fieldId, btn) {
-        const inputField = document.getElementById(fieldId);
-        if (inputField.type === 'password') {
-            inputField.type = 'text';
-            btn.textContent = '👁️‍🗨️'; // Ícone de olho riscado/aberto diferenciado
-        } else {
-            inputField.type = 'password';
-            btn.textContent = '👁️'; // Ícone de olho normal
-        }
+    function setStatus(element, message, type = '') {
+        element.textContent = message;
+        element.classList.remove('error', 'success');
+        if (type) element.classList.add(type);
     }
 
-    async function handleRegister(e) {
-        e.preventDefault();
-        const form = e.target;
-        const name = form.elements['cad_name'].value.trim();
-        const email = form.elements['cad_email'].value.trim();
+    function togglePassword(fieldId, button) {
+        const input = document.getElementById(fieldId);
+        const visible = input.type === 'password';
+        input.type = visible ? 'text' : 'password';
+        button.setAttribute('aria-label', visible ? 'Ocultar senha' : 'Mostrar senha');
+        button.textContent = visible ? '◎' : '◉';
+    }
+
+    async function handleRegister(event) {
+        event.preventDefault();
+        const form = event.currentTarget;
         const password = form.elements['cad_senha'].value;
-        const confirmPassword = document.getElementById('confirmPassword').value;
-        const errorDiv = document.getElementById('registerError');
+        const status = document.getElementById('registerError');
 
-        if (password !== confirmPassword) {
-            errorDiv.style.color = '#fecaca';
-            errorDiv.textContent = 'As senhas não coincidem!';
+        if (password !== document.getElementById('confirmPassword').value) {
+            setStatus(status, 'As senhas não coincidem.', 'error');
             return;
         }
 
-        errorDiv.style.color = '#ffffff';
-        errorDiv.textContent = 'Criando conta...';
+        setStatus(status, 'Criando sua conta...');
+        const button = form.querySelector('.btn');
+        button.disabled = true;
+        try {
+            const { error } = await supabaseClient.auth.signUp({
+                email: form.elements['cad_email'].value.trim(),
+                password,
+                options: { data: { nome: form.elements['cad_name'].value.trim() } }
+            });
+            if (error) throw error;
 
-        const { data: authData, error: authError } = await supabaseClient.auth.signUp({
-            email: email,
-            password: password,
-            options: {
-                data: {
-                    nome: name
-                }
-            }
-        });
-
-        if (authError) {
-            console.error('Erro no Auth:', authError);
-            errorDiv.style.color = '#fecaca';
-            errorDiv.textContent = authError.message;
-            return;
+            form.reset();
+            switchView('login');
+            setStatus(document.getElementById('loginStatus'), 'Cadastro realizado. Confira seu e-mail e faça login.', 'success');
+        } catch (error) {
+            console.error('Erro no cadastro:', error);
+            setStatus(status, error.message || 'Não foi possível criar a conta. Tente novamente.', 'error');
+        } finally {
+            button.disabled = false;
         }
-
-        errorDiv.textContent = '';
-        form.reset();
-        document.getElementById('confirmPassword').value = '';
-        alert('Cadastro realizado com sucesso! Faça login para continuar.');
-        switchTab('login');
     }
 
-    async function handleLogin(e) {
-        e.preventDefault();
-        const form = e.target;
-        const email = form.elements['login_email'].value.trim();
-        const password = form.elements['login_senha'].value;
-        const footerText = document.getElementById('loginStatus');
+    async function handleLogin(event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const status = document.getElementById('loginStatus');
+        const button = form.querySelector('.btn');
+        setStatus(status, 'Verificando seus dados...');
+        button.disabled = true;
 
-        footerText.style.color = '#ffffff';
-        footerText.textContent = 'Verificando dados...';
+        try {
+            const { data, error } = await supabaseClient.auth.signInWithPassword({
+                email: form.elements['login_email'].value.trim(),
+                password: form.elements['login_senha'].value
+            });
+            if (error) throw error;
 
-        const { data, error } = await supabaseClient.auth.signInWithPassword({
-            email: email,
-            password: password
-        });
-
-        if (error) {
+            localStorage.setItem('usuarioLogadoId', data.user.id);
+            setStatus(status, 'Acesso realizado! Redirecionando...', 'success');
+            setTimeout(() => { window.location.href = 'Perfil.html'; }, 700);
+        } catch (error) {
             console.error('Erro ao fazer login:', error);
-            footerText.style.color = '#fecaca';
-            
-            if (error.message.includes('Email not confirmed')) {
-                footerText.textContent = 'Por favor, confirme seu e-mail antes de fazer login.';
-            } else if (error.message.includes('Invalid login credentials')) {
-                footerText.textContent = 'E-mail ou senha incorretos!';
-            } else {
-                footerText.textContent = 'Ocorreu um erro. Tente novamente.'; 
-            }
+            const message = error.message || '';
+            const friendlyMessage = message.includes('Email not confirmed')
+                ? 'Confirme seu e-mail antes de fazer login.'
+                : message.includes('Invalid login credentials')
+                    ? 'E-mail ou senha incorretos.'
+                    : 'Não foi possível entrar. Tente novamente.';
+            setStatus(status, friendlyMessage, 'error');
+        } finally {
+            button.disabled = false;
+        }
+    }
+
+    async function handleRecoveryRequest(event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const status = document.getElementById('recoveryRequestStatus');
+        const button = form.querySelector('.btn');
+        setStatus(status, 'Enviando solicitação...');
+        button.disabled = true;
+
+        try {
+            const redirectTo = `${window.location.origin}${window.location.pathname}`;
+            const { error } = await supabaseClient.auth.resetPasswordForEmail(
+                form.elements['recovery_email'].value.trim(),
+                { redirectTo }
+            );
+            if (error) throw error;
+            setStatus(status, 'Se houver uma conta com esse e-mail, você receberá um link para redefinir sua senha.', 'success');
+        } catch (error) {
+            console.error('Erro ao solicitar recuperação de senha:', error);
+            setStatus(status, 'Não foi possível enviar o link agora. Verifique sua conexão e tente novamente.', 'error');
+        } finally {
+            button.disabled = false;
+        }
+    }
+
+    async function handlePasswordUpdate(event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const status = document.getElementById('recoveryUpdateStatus');
+        const password = document.getElementById('newPassword').value;
+        const button = form.querySelector('.btn');
+
+        if (password !== document.getElementById('confirmNewPassword').value) {
+            setStatus(status, 'As senhas não coincidem.', 'error');
             return;
         }
 
-        footerText.style.color = '#86efac';
-        footerText.textContent = 'Sucesso! Redirecionando...';
+        setStatus(status, 'Salvando sua nova senha...');
+        button.disabled = true;
+        try {
+            const { error } = await supabaseClient.auth.updateUser({ password });
+            if (error) throw error;
 
-        localStorage.setItem('usuarioLogadoId', data.user.id);
-
-        setTimeout(() => {
-            window.location.href = 'Perfil.html';
-        }, 1000);
+            setStatus(status, 'Senha alterada com sucesso. Redirecionando para o login...', 'success');
+            form.reset();
+            try {
+                const { error: signOutError } = await supabaseClient.auth.signOut();
+                if (signOutError) throw signOutError;
+            } catch (signOutError) {
+                console.error('Erro ao encerrar sessão após atualizar senha:', signOutError);
+                setStatus(status, 'Senha alterada. Não foi possível encerrar a sessão automaticamente; entre novamente após sair da conta.', 'success');
+                return;
+            }
+            setTimeout(() => {
+                window.history.replaceState({}, document.title, window.location.pathname);
+                switchView('login');
+                setStatus(document.getElementById('loginStatus'), 'Sua senha foi atualizada. Entre com a nova senha.', 'success');
+            }, 1200);
+        } catch (error) {
+            console.error('Erro ao atualizar senha:', error);
+            setStatus(status, error.message || 'Não foi possível atualizar a senha. Solicite um novo link.', 'error');
+        } finally {
+            button.disabled = false;
+        }
     }
 </script>
 
